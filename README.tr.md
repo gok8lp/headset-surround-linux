@@ -2,13 +2,27 @@
 
 [English](README.md) · **Türkçe**
 
-Linux'ta her kulaklık için tek komutla sanal 7.1 surround ve Dolby benzeri **Sinema** modu.
-PipeWire'ın içinde çalışır; ek uygulama ya da servis gerekmez. Logitech G633 için yapıldı ama her USB,
-Bluetooth veya analog kulaklıkla çalışır.
+Linux'ta her USB, Bluetooth veya analog kulaklık için tek komutla sanal 7.1 surround, Bass Boost ve Dolby benzeri **Sinema** modu kuran PipeWire aracı.
+PipeWire'ın içinde çalışır; ek uygulama ya da servis gerekmez (Logitech G633 için hazırlandı, her kulaklıkla çalışır).
 
 ![Sinyal akışı](docs/signal-flow.tr.svg)
 
-## Kurulum
+## Özellikler
+
+- **Surround 7.1:** Ön kanallar, orta kanal ve bas değişmeden geçer; arka ve yan kanallar MIT KEMAR HRTF ile konumlandırılır (SOFA eklentisi olmayan eski sistemlerde otomatik zaman/seviye farkı yöntemine geçer).
+- **Bass Boost:** Surround'a ek olarak 90 Hz'te +10 dB, 45 Hz'te +5 dB alt bas ve 9 dB ön kısma ile kırpılmasız bas güçlendirme.
+- **Sinema (Dolby benzeri):** Surround, hoparlör benzeri crossfeed, oda yansımaları, +4 dB bas ve hafif netlik.
+- **Güvenli varsayılanlar ve yedekleme:** Kurulumda ses çalmaz; yeni çıkışlar **%30** sesle başlar, gerçek kulaklık %100'e alınır ve değiştirilen dosyalar `~/.local/share/headset-surround/backup/` altına yedeklenir.
+- **İsteğe bağlı masaüstü ekleri:** `--headsetcontrol`, `--dark` (GTK/Flatpak karanlık mod düzeltmesi) ve `--hyprland` (%2 adım, en fazla %150 ses).
+
+## Gereksinimler
+
+- **PipeWire** ve `pipewire-pulse` çalışan Linux dağıtımı
+- `bash`, `curl`, PipeWire/PulseAudio araçları (`pactl` / `wpctl`)
+- `systemd --user` (yoksa XDG autostart)
+- İsteğe bağlı: `headsetcontrol`, `flatpak`
+
+## Kurulum ve Kullanım
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/gok8lp/headset-surround-linux/main/install.sh | bash -s -- --lang tr
@@ -88,6 +102,10 @@ kulaklığına gider.
   yeniden çalıştır.
 - **Bazı uygulamalar hâlâ açık temada başlıyor:** `--dark` sonrası uygulamayı yeniden başlat. Flatpak GTK3
   uygulamaları için `flatpak install org.gtk.Gtk3theme.adw-gtk3-dark` de gerekebilir.
+
+## Nasıl yapıldı
+
+Uygulama ve betiklerin çoğu AI kodlama ajanlarıyla (Claude Code, Codex, Gemini) üretildi; tasarlayan, test eden ve günlük kullanan benim.
 
 ## Lisans
 

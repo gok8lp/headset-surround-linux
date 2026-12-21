@@ -2,13 +2,27 @@
 
 **English** · [Türkçe](README.tr.md)
 
-Virtual 7.1 surround and a Dolby-like **Cinema** mode for any headset on Linux, set up with one command.
-It runs inside PipeWire, so there is no extra app or daemon. It was made for the Logitech G633, but it works
-with any USB, Bluetooth or analog headset.
+One-command PipeWire virtual 7.1 surround, Bass Boost, and Dolby-like Cinema modes for any USB, Bluetooth, or analog headset on Linux.
+It runs inside PipeWire without extra apps or daemons (built for the Logitech G633, compatible with any headset).
 
 ![Signal flow](docs/signal-flow.en.svg)
 
-## Install
+## Features
+
+- **Surround 7.1:** Front, center and LFE pass through unchanged, so music sounds natural; rear and side channels are spatialized with the MIT KEMAR HRTF (with harsh treble tamed, and an automatic time/level-difference fallback when PipeWire lacks SOFA support).
+- **Bass Boost:** Surround plus +10 dB low shelf at 90 Hz, +5 dB sub-bass at 45 Hz, muddy-mid cleanup and treble air (pre-attenuated by 9 dB to prevent clipping).
+- **Cinema (Dolby-like):** Surround plus speaker-like crossfeed, early room reflections, +4 dB bass and light presence.
+- **Safe defaults & backups:** Never plays audio during install; new virtual sinks start at **30 %** while the physical headset is set to 100 %, and replaced files are backed up to `~/.local/share/headset-surround/backup/`.
+- **Optional desktop extras:** `--headsetcontrol`, `--dark` (GTK/Flatpak dark-mode fix), and `--hyprland` (2 % volume step, 150 % max).
+
+## Requirements
+
+- Linux running **PipeWire** with `pipewire-pulse`
+- `bash`, `curl`, and standard PipeWire/PulseAudio CLI tools (`pactl` / `wpctl`)
+- `systemd --user` (or XDG autostart when systemd is absent)
+- Optional: `headsetcontrol` (Arch/Fedora repos), `flatpak` (for Flatpak GTK/Qt theming)
+
+## Install / Usage
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/gok8lp/headset-surround-linux/main/install.sh | bash
@@ -87,6 +101,10 @@ whose stereo output is pinned to your headset.
 - **Nothing appears:** run `journalctl --user -u filter-chain`, then rerun the installer with `--dry-run`.
 - **Some apps still start light:** restart them after `--dark`. Flatpak GTK3 apps may also need
   `flatpak install org.gtk.Gtk3theme.adw-gtk3-dark`.
+
+## How it was built
+
+Built with AI coding agents (Claude Code, Codex, Gemini); designed, tested and used daily by me.
 
 ## License
 
